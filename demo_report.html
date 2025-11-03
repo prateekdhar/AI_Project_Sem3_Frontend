@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IntelliLaunch — Watch Launch Demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function(){
+      try{
+        const hasUser = !!localStorage.getItem('intelli_current');
+        if(!hasUser){
+          sessionStorage.setItem('intelli_auth_notice', "Looks like you're not signed in! Sign in to see the report of your product.");
+          sessionStorage.setItem('intelli_pending_report','true');
+          window.location.replace('index.html');
+        }
+      }catch(e){
+        window.location.replace('index.html');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="sky" id="sky"></div>
+  <header class="topbar">
+  <div class="brand" id="brand">
+    <!-- Embedded SVG logo -->
+    <img src="assets/intellilaunch_logo.svg" alt="IntelliLaunch" id="siteLogo" />
+  </div>
+    <nav class="actions">
+      <button id="prevBtn">◀ Prev</button>
+      <button id="nextBtn">Next ▶</button>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <aside class="sidebar">
+      <div class="summary-top">
+        <div class="summary-copy">
+          <h3>Summary</h3>
+            <p id="summaryText">Preparing sample report for product launch — Watch</p>
+            <div class="summary-bottom">
+              <p class="muted" style="margin-top:10px;font-size:0.92rem">Acronyms: <strong>TAM</strong> (Total Addressable Market), <strong>SAM</strong> (Serviceable Available Market), <strong>SOM</strong> (Serviceable Obtainable Market).</p>
+            </div>
+        </div>
+
+        <div class="summary-circle" aria-hidden="true">
+          <svg width="64" height="64" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="28" stroke="rgba(255,255,255,0.06)" stroke-width="4" fill="none"></circle>
+            <circle id="summaryProgressCircle" cx="32" cy="32" r="28" stroke="url(#prog)" stroke-width="4" stroke-linecap="round" fill="none" transform="rotate(-90 32 32)" stroke-dasharray="175.84" stroke-dashoffset="175.84"></circle>
+            <defs>
+              <linearGradient id="prog" x1="0" x2="1">
+                <stop offset="0%" stop-color="#06b6d4" />
+                <stop offset="100%" stop-color="#ffbf4d" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <!-- linear progress removed per request; circular indicator retained -->
+    </aside>
+
+    <section class="slides" id="slides">
+      <!-- Slide templates populated by JS -->
+    </section>
+  </main>
+
+  <footer class="footer" id="dataSourceFootnote">Demo • Report data generated via IntelliLaunch demo API</footer>
+
+  <script src="app.js"></script>
+  <script>
+    // decorative starfield for demo_report background (matches index.html feel)
+    (function(){
+      const sky = document.getElementById('sky');
+      if(!sky) return;
+      const count = Math.min(120, Math.floor(window.innerWidth/8));
+      for(let i=0;i<count;i++){
+        const s = document.createElement('div');
+        s.className='star';
+        const x = Math.random()*100; const y = Math.random()*100; const size = (Math.random()*1.6)+0.6;
+        s.style.left = x + '%'; s.style.top = y + '%'; s.style.width = (size)+'px'; s.style.height = (size)+'px';
+        s.style.opacity = 0.5 + Math.random()*0.6;
+        s.style.animation = 'twinkle ' + (3+Math.random()*4) + 's infinite ease-in-out';
+        sky.appendChild(s);
+      }
+    })();
+  </script>
+</body>
+</html>

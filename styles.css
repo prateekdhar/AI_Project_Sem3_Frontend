@@ -1,0 +1,286 @@
+:root{
+  --bg:#071226;
+  --card:#0f1724;
+  --muted:#9aa7b2;
+  --accent:#06b6d4; /* teal accent for cleaner look */
+  --accent-2:#7c3aed; /* secondary accent (kept for optional highlights) */
+  --accent-cyan:#06b6d4;
+  --accent-amber:#ffbf4d;
+  --accent-cyan-rgb:6,182,212;
+  --accent-amber-rgb:255,191,77;
+  --glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, Poppins, Satoshi, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, 'Helvetica Neue', Arial, sans-serif;}
+body{background:linear-gradient(180deg,#07122a 0%, #07192f 60%);color:#e6eef8;font-weight:300;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);backdrop-filter: blur(6px);border-radius:14px}
+.brand{font-weight:700;letter-spacing:0.6px}
+.brand img#siteLogo{height:86px;display:block}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);backdrop-filter: blur(6px);border-radius:14px}
+.brand#brand{display:flex;align-items:center;gap:12px}
+.actions button{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);color:var(--muted);padding:8px 12px;margin-left:8px;border-radius:14px;cursor:pointer;transition:transform .22s ease, box-shadow .22s ease}
+.actions button:hover{transform:translateY(-3px);color:#fff;border-color:rgba(6,182,196,0.95);box-shadow:0 10px 30px rgba(6,182,196,0.08)}
+
+.stage{display:flex;gap:24px;padding:28px;align-items:flex-start}
+.sidebar{width:320px;padding:20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:18px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 40px rgba(2,6,23,0.55);position:relative;overflow:visible}
+.sidebar h3{margin:0 0 8px 0;color:#fff;font-weight:700;font-size:1.05rem}
+.sidebar p{color:var(--muted);line-height:1.7;font-size:0.98rem}
+
+/* summary top area with illustration and circular progress */
+.summary-top{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(6,12,20,0.55), rgba(6,12,20,0.35));border:1px solid rgba(255,255,255,0.02)}
+.illustration{width:56px;height:56px;flex:0 0 56px;display:flex;align-items:center;justify-content:center}
+.illustration .rocket{filter:drop-shadow(0 6px 18px rgba(6,182,212,0.08));}
+.sidebar::before{content:'';position:absolute;inset:0;border-radius:18px;pointer-events:none;box-shadow:inset 0 6px 30px rgba(6,182,212,0.02);filter:blur(8px);}
+
+/* soft lighting/glow for cards to add depth in dark mode */
+.card::before{content:'';position:absolute;inset:0;border-radius:18px;pointer-events:none;background:linear-gradient(180deg, rgba(12,20,30,0.12), rgba(6,10,16,0.02));filter:blur(10px);opacity:0.9}
+.card::after{ /* keep existing decorative separator but slightly softened */
+  content: '';
+  position: absolute;
+  right: -8px;
+  top: 12%;
+  height: 76%;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(var(--accent-cyan-rgb),0.06), rgba(var(--accent-amber-rgb),0.06));
+  opacity: 0.55;
+  pointer-events: none;
+}
+.summary-copy{flex:1;min-width:0}
+.summary-copy h3{margin:0 0 6px 0}
+.summary-copy p{margin:0;color:var(--muted);font-size:0.95rem}
+.summary-circle{width:64px;height:64px;margin-left:6px;flex:0 0 64px;display:flex;align-items:center;justify-content:center}
+
+/* animate the circular progress stroke */
+#summaryProgressCircle{transition:stroke-dashoffset .8s cubic-bezier(.2,.9,.2,1)}
+
+.summary-bottom{margin-top:14px}
+
+/* subtle accent border for the whole sidebar to separate visually */
+.sidebar{background:linear-gradient(180deg, rgba(6,10,16,0.5), rgba(6,10,16,0.28));border-left:4px solid rgba(6,182,212,0.12)}
+.progress{height:8px;background:rgba(255,255,255,0.03);border-radius:999px;margin-top:16px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#06b6d4);transition:width .6s cubic-bezier(.2,.9,.2,1)}
+
+.slides{flex:1;min-height:560px;padding:20px;border-radius:20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);position:relative;overflow:hidden}
+.slide{position:absolute;inset:22px;padding:28px;border-radius:18px;background:linear-gradient(180deg, rgba(14,20,30,0.62), rgba(11,18,28,0.45));backdrop-filter: blur(8px);transform-origin:center;opacity:0;transform:translateY(10px);transition:opacity .5s ease, transform .5s ease}
+.slide{z-index:1}
+.slide.active{opacity:1;transform:translateY(0);z-index:2;pointer-events:auto}
+.slide:not(.active){pointer-events:none}
+
+/* make the inner content scrollable so tiles don't overflow the slide */
+.slide .content{height:100%;overflow:auto;padding-right:8px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:12px}
+
+/* wider gaps on wide screens for better horizontal breathing room */
+@media (min-width:1200px){
+  .cards{gap:28px}
+}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));padding:16px 16px 60px;border-radius:20px;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:10px;min-height:120px;max-height:360px;overflow:hidden;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+.card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 50px rgba(var(--accent-cyan-rgb),0.12);transition:transform .22s ease, box-shadow .22s ease}
+.card h4{margin:0 0 4px 0;color:var(--accent);font-weight:800;line-height:1.12;font-size:1.02rem}
+.card h4{word-break:break-word;hyphens:auto}
+
+/* ensure flex children can shrink and text will wrap instead of overflowing */
+.card-head > :first-child{flex:0 0 64px}
+.card-head > div{min-width:0}
+
+/* subtle vertical separators between adjacent cards */
+.card{position:relative}
+.card::after{
+  content: '';
+  position: absolute;
+  right: -8px;
+  top: 12%;
+  height: 76%;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(var(--accent-cyan-rgb),0.08), rgba(var(--accent-amber-rgb),0.08));
+  opacity: 0.65;
+  pointer-events: none;
+}
+.card:last-child::after{display:none}
+
+/* Style the main slide headline for more contrast and size */
+.slide h2{font-size:1.6rem;color:#ffffff;font-weight:800;margin:0 0 12px 0;letter-spacing:0.2px}
+.slide h2.muted{color:var(--muted);font-weight:600}
+
+/* animated gradient underline under slide titles */
+.slide h2::after{
+  content: '';
+  display:block;
+  height:4px;
+  margin-top:10px;
+  width:160px;
+  border-radius:999px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-2), var(--accent-amber));
+  background-size:200% 100%;
+  animation: shiftGrad 6s linear infinite;
+  opacity:0.95;
+}
+@keyframes shiftGrad{from{background-position:0% 50%}to{background-position:200% 50%}}
+.card-head{display:flex;gap:12px;align-items:center}
+.avatar{width:64px;height:64px;border-radius:999px;object-fit:cover;border:2px solid rgba(255,255,255,0.06);flex-shrink:0}
+
+/* Ensure text in card-head can wrap and not overflow the card */
+.card-head > div{min-width:0;overflow:hidden}
+.card-head h4{margin:0;color:var(--accent);font-weight:800;line-height:1.12;font-size:1.02rem;overflow-wrap:break-word;word-break:break-word;hyphens:auto;}
+.card-head h4 span.muted{font-weight:700;color:var(--muted);font-size:0.95rem}
+.icon-badge{flex-shrink:0}
+
+/* expand chevron button for roadmap milestones */
+.expand-milestones{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);padding:6px 8px;border-radius:10px;cursor:pointer;margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.expand-milestones:hover{border-color:rgba(6,182,212,0.14);color:#fff}
+.expand-milestones[aria-expanded="true"]{transform:rotate(180deg);transition:transform .24s ease}
+
+/* milestone list styling and staggered reveal */
+.milestones{list-style:none;padding-left:12px;margin:10px 0 0 0;max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.9,.2,1)}
+.milestones li{opacity:0;transform:translateY(-6px);color:var(--muted);padding:6px 0;border-bottom:1px dashed rgba(255,255,255,0.02);transition:opacity .32s ease, transform .32s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--i) * 70ms)}
+.card.show-milestones .milestones{max-height:420px}
+.card.show-milestones .milestones li{opacity:1;transform:none}
+
+/* allow milestone lists inside the modal to expand when toggled */
+.modal .modal-card-details .milestones{max-height:0;overflow:hidden}
+.modal .modal-card-details.show-milestones .milestones{max-height:420px}
+.modal .modal-card-details.show-milestones .milestones li{opacity:1;transform:none}
+
+/* stylized inline icon container to replace circular photos */
+.icon-svg{width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:0 0 64px;background:linear-gradient(135deg, rgba(6,182,212,0.06), rgba(124,58,237,0.04));border:1px solid rgba(255,255,255,0.03);}
+.icon-svg svg{width:36px;height:36px;display:block}
+
+/* mini pie for small market-share visualization */
+.mini-pie{width:36px;height:36px;flex:0 0 36px}
+.mini-pie circle{transition:stroke-dashoffset .6s cubic-bezier(.2,.9,.2,1)}
+.muted{color:var(--muted);font-size:0.95rem}
+
+/* hover / focus details overlay */
+.card{position:relative;overflow:visible}
+.card .details{
+  margin-top:8px;
+  margin-bottom:12px;
+  padding:10px;
+  background:rgba(2,6,23,0.45);
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.03);
+  color:var(--muted);
+  font-size:0.92rem;
+  max-height:0;
+  opacity:0;
+  transform:translateY(-6px);
+  transition:opacity .28s ease, transform .28s ease, max-height .35s ease;
+  overflow:hidden;
+}
+.card:focus-within .details,
+.card:hover .details{
+  max-height:160px;
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* keep details visible while card is pinned (e.g., when modal for that card is open) */
+.card.pinned .details{
+  max-height:260px !important;
+  opacity:1 !important;
+  transform:none !important;
+  overflow:auto !important;
+}
+
+/* slightly expand card on hover to reveal more content */
+.card.expanded{transform:translateY(-6px) scale(1.03)}
+
+/* progress meter inside details */
+.progress-meter{width:120px;height:8px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden;flex-shrink:0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent-cyan),var(--accent-2));transition:width .9s cubic-bezier(.2,.9,.2,1)}
+
+/* animated icon entrance */
+.icon-animate{opacity:0;transform:translateY(6px) scale(.98);transition:opacity .4s ease, transform .45s cubic-bezier(.2,.9,.2,1)}
+.icon-animate.in{opacity:1;transform:none}
+
+/* tooltip for info icons */
+.info-icon{display:inline-block;position:relative;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.04);color:var(--muted);font-size:11px;line-height:16px;text-align:center;cursor:default;margin-left:8px}
+.info-icon .tooltip{position:absolute;left:50%;transform:translateX(-50%) translateY(-8px);bottom:calc(100% + 8px);background:rgba(6,12,20,0.96);color:#fff;padding:8px 10px;border-radius:8px;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease}
+.info-icon:hover .tooltip{opacity:1;transform:translateX(-50%) translateY(-12px);pointer-events:auto}
+
+/* ensure progress fill color variation for pricing cards */
+.card[data-type="pricing"] .progress-fill{background:linear-gradient(90deg,#f97316,#fb7185)}
+
+/* ensure long lists inside cards scroll instead of overflowing the card */
+.card .content-layer ul{max-height:120px;overflow:auto;padding-right:8px;margin:8px 0 0 18px}
+.card .content-layer li{margin-bottom:6px}
+
+/* small metric & more button */
+.detail-metrics{display:flex;gap:10px;align-items:center;margin-top:8px}
+.spark{width:80px;height:28px}
+.kpi{font-weight:700;color:#fff}
+.more-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:6px 10px;border-radius:10px;cursor:pointer;margin-left:auto}
+.more-btn:hover{border-color:var(--accent);color:#fff}
+.more-btn:active{transform:translateY(1px)}
+.more-btn.card-more{position:absolute;right:18px;bottom:18px;margin-left:0;padding:8px 12px;background:linear-gradient(135deg, rgba(6,182,212,0.18), rgba(124,58,237,0.12));border:1px solid rgba(6,182,212,0.28);color:#fff;font-weight:600;text-transform:uppercase;font-size:0.78rem;letter-spacing:0.08em;z-index:3}
+.more-btn.card-more:hover{border-color:rgba(124,58,237,0.45);box-shadow:0 12px 28px rgba(6,182,212,0.18)}
+.card:hover .more-btn.card-more{transform:translateY(-2px)}
+
+/* Modal styles */
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:flex;align-items:center;justify-content:center;z-index:60}
+.modal{background:linear-gradient(180deg, #0b1420, #0e1926);color:#e6eef8;padding:20px;border-radius:14px;max-width:820px;width:92%;box-shadow:0 30px 80px rgba(2,6,23,0.7);border:1px solid rgba(255,255,255,0.03)}
+.modal h3{margin-top:0}
+.modal .close-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:6px 10px;border-radius:10px;cursor:pointer}
+.modal .modal-body{margin-top:10px;color:var(--muted);line-height:1.45}
+
+/* modal charts styling */
+.modal-charts{display:flex;gap:18px;align-items:flex-start;margin-top:12px;flex-wrap:wrap}
+.big-chart{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+.big-chart.big-line{flex:1 1 340px;min-width:300px}
+.big-chart.big-pie{flex:0 0 140px;display:flex;align-items:center;justify-content:center}
+.modal .chart-legend{width:100%;margin-top:8px;color:var(--muted);font-size:0.92rem}
+.modal .big-chart svg {display:block}
+
+/* Intro slide */
+.intro {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;height:100%}
+.intro h1{font-size:1.9rem;margin:0;color:#fff}
+.intro p{color:var(--muted);max-width:720px}
+.intro .start-btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;padding:10px 16px;border-radius:14px;border:none;cursor:pointer;font-weight:600}
+.intro .start-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(6,182,196,0.08)}
+.start-btn{cursor:pointer}
+.start-btn:focus{outline:2px solid rgba(var(--accent-cyan-rgb),0.18);outline-offset:3px}
+
+/* icon badge style for roadmap/pricing */
+.icon-badge{width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex:0 0 64px}
+.icon-badge.cyan{background:linear-gradient(90deg,var(--accent-cyan),var(--accent-2))}
+.icon-badge.amber{background:linear-gradient(90deg,var(--accent-amber),#fb7185)}
+
+/* User request: remove the small colored icon tiles next to headings while keeping text
+  We hide the icon elements but keep heading/subheading layout intact. */
+.icon-svg, .icon-badge{display:none !important}
+
+/* reduce gap when icons are hidden so headings align nicely */
+.card-head{gap:8px}
+.intro .meta{display:flex;gap:12px;color:var(--muted);font-size:0.95rem}
+
+/* Hover / detail overlay for cards */
+.card{position:relative;overflow:hidden}
+.card .more{position:absolute;inset:0;padding:18px;background:linear-gradient(180deg, rgba(2,6,23,0.72), rgba(2,6,23,0.82));color:#e6eef8;backdrop-filter: blur(6px);transform:translateY(8px);opacity:0;transition:opacity .28s ease, transform .28s ease}
+.card .more .title{font-weight:600;margin-bottom:6px}
+.card .more p{color:var(--muted);margin:6px 0}
+.card:hover .more, .card:focus-within .more{opacity:1;transform:translateY(0)}
+.card:focus-within{outline:2px solid rgba(6,182,196,0.12)}
+.card:hover{box-shadow:0 18px 40px rgba(2,6,23,0.6);transform:translateY(-4px);transition:transform .22s ease, box-shadow .22s ease}
+
+/* ensure the original content visually sits above the background but under the overlay */
+.card .content-layer{position:relative;z-index:1}
+.card .more{z-index:2}
+
+.metrics{display:flex;gap:16px;margin-top:12px}
+.metric{flex:1;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:14px;border-radius:14px;text-align:center}
+.metric h2{margin:0;color:var(--accent)}
+
+.footer{padding:14px 28px;color:var(--muted);font-size:0.9rem}
+
+/* small animations */
+/* gentle fade animation */
+@keyframes subtleFade {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fadeIn{animation:subtleFade .6s ease forwards}
+
+/* also allow simple utility fade for elements updated dynamically */
+.fade {opacity:0;transition:opacity .45s ease}
+.fade.show{opacity:1}
+
+/* responsive */
+@media (max-width:900px){.stage{flex-direction:column}.sidebar{width:100%}.slides{min-height:420px}}

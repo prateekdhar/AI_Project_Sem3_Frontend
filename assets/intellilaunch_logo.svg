@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="160" viewBox="0 0 700 160" role="img" aria-label="IntelliLaunch logo">
+  <defs>
+    <linearGradient id="lg" x1="0" x2="1">
+      <stop offset="0%" stop-color="#6C5CE7"/>
+      <stop offset="45%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#FF6FA3"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#071226" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Wordmark -->
+  <g filter="url(#softShadow)">
+    <text x="12" y="72" font-family="Poppins, Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial" font-weight="800" font-size="56" fill="url(#lg)">
+      IntelliLaunch
+    </text>
+  </g>
+
+  <!-- Subtitle -->
+  <text x="14" y="104" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial" font-weight="600" font-size="18" fill="#7C8A97">
+    Smart Product Launch Agent
+  </text>
+</svg>
